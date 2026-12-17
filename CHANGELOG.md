@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-17 - Answer-engine README and contributor refresh
+
+- Restructure the EN/KO/JA READMEs around a one-sentence definition, an
+  at-a-glance fact table, a tool comparison, reusable open-source
+  contributions, and question-style FAQ headings.
+- Merge the first external pull request (#25), which protects the container and
+  live-Actions README claims in all three languages.
+- Open four new failure-parser starter issues (#26-#29) after observing their
+  current classifier results, and move completed starter tasks to their own list.
+- Add a 1280 x 640 social preview image rendered from the hero artwork.
+
 ## 2026-09-08 - Release and pilot evidence readiness
 
 - Require pilot reports to record a valid date and bounded runtime description.

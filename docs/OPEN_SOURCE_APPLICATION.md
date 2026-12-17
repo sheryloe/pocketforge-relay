@@ -25,16 +25,19 @@ Before submitting an application, attach observed and dated evidence such as rel
 | 2026-08-31 | v0.1 candidate publication | PRs #19 and #20 merged; a clean remote clone passed dependency install, syntax checks, 164 tests, a real bundled-demo run, and three artifact digest checks | [PR #19](https://github.com/sheryloe/pocketforge-relay/pull/19), [PR #20](https://github.com/sheryloe/pocketforge-relay/pull/20), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-09-04 | HTTP, process, and deletion hardening | PRs #23 and #24 merged strict request/static contracts, Windows process-tree handling, accessible destructive confirmations, and body-free artifact verification; the merged baseline passed 182 tests | [PR #23](https://github.com/sheryloe/pocketforge-relay/pull/23), [PR #24](https://github.com/sheryloe/pocketforge-relay/pull/24), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-09-08 | Release and pilot evidence readiness | A fresh local no-hardlinks clone passed dependency installation, syntax checks, the `v0.1.0` metadata contract, and 184 tests; pilot reports now require dated, bounded, path-safe, explicit evidence | [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-09-04 | First external pull request | An external contributor opened PR #25 for starter issue #13, adding EN/KO/JA semantic markers for the container and live-Actions claims; on 2026-12-14 a local trial merge onto `main` had no conflicts and `npm run check` plus 184 tests passed | [PR #25](https://github.com/sheryloe/pocketforge-relay/pull/25), [issue #13](https://github.com/sheryloe/pocketforge-relay/issues/13) |
+| 2026-12-14 | First external contribution merged | PR #25 was merged to `main` as `e465914`; GitHub Actions CI passed on the merge commit | [PR #25](https://github.com/sheryloe/pocketforge-relay/pull/25), [Actions run 49224478206](https://github.com/sheryloe/pocketforge-relay/actions/runs/49224478206) |
+| 2026-12-17 | Contributor entry paths refreshed | All earlier starter issues were closed, so four new failure-parser starter issues were opened from observed classifier results | [Issues #26-#29](GOOD_FIRST_ISSUES.md) |
 
 These entries show repository maintenance and local/browser verification. They
-do not establish downloads, active installations, external contributors, or
-physical-device operation.
+do not establish downloads, active installations, sustained external
+contribution, or physical-device operation.
 
 ## Current gaps
 
 - No GitHub release, download history, or active opt-in relay count exists yet.
-- No external contributor or downstream adapter has been observed yet. Public
-  issue #13 is open and unassigned with no linked branch or pull request.
+- One external pull request (PR #25) has been merged; no second external
+  contributor or downstream adapter has been observed yet.
 - A dependency-free pinned external Node.js syntax/FIFO pilot passed; its
   upstream dependency-based `npm test` remains `NOT RUN` because that revision
   has no lockfile.
