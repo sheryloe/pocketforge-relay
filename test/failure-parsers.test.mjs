@@ -8,6 +8,8 @@ test('classifies npm, Gradle, and CMake failures into fixed public diagnostics',
   });
   assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'SDK location not found. Define ANDROID_HOME.' }]).code, 'gradle-android-sdk');
   assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'Compilation failed; see the compiler error output.' }]).code, 'gradle-compile');
+  assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'Unsupported class file major version 65' }]).code, 'gradle-jdk');
+  assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'error: invalid source release: 17' }]).code, 'gradle-jdk');
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'CMake Error: Could NOT find OpenSSL' }]).code, 'cmake-dependency');
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'fatal error: header.hpp: No such file' }]).code, 'cmake-compile');
 });
