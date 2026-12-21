@@ -18,6 +18,8 @@ installable English, Korean, and Japanese PWA.
 - a disabled-by-default provider-neutral proposal agent that returns bounded,
   non-executable advice only after evidence preview and explicit approval
 - English, Korean, and Japanese PWA and README coverage
+- fixed, non-reflective npm, Gradle, and CMake failure diagnostics, including
+  legacy `npm ERR!` lines and Java version mismatches (`gradle-jdk`)
 
 ## Executed evidence
 
@@ -32,9 +34,15 @@ installable English, Korean, and Japanese PWA.
   overflow, locale persistence, keyboard focus, labels, and text contrast:
   `PASS` after raising the quiet metadata text contrast to at least 5.12:1
 
-The candidate was re-verified on 2026-12-21. The tag will point at the merged
-`main` commit that contains this verification record, and only after GitHub
-Actions passes for that exact commit.
+The candidate was re-verified on 2026-12-21. After the two external
+diagnostic fixes merged, `main` at `9fd2ed7` passed 184 tests locally and in
+GitHub Actions. The tag will point at the documentation-only merge commit that
+follows it, and only after GitHub Actions passes for that exact commit.
+
+## Contributors
+
+Thanks to the first external contributors, each of whom fixed a bounded starter
+issue: @confusedengineer-Farah (#25), @Kadafimuamar (#31), and @NeonKern3l (#32).
 
 ## Known limitations
 

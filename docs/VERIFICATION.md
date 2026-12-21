@@ -95,8 +95,14 @@ GitHub issue forms were opened while signed in as the maintainer. The chooser
 lists the adapter, bug, good-first-issue, and pilot forms, and the pilot and
 good-first-issue forms rendered their required fields. Nothing was submitted.
 
-The merged-main GitHub Actions run for the final candidate, the release tag,
-the GitHub release, and the published-asset re-download remain `NOT RUN`.
+After PR #33 and the two external diagnostic fixes (PRs #31 and #32) merged,
+`main` at `9fd2ed713d827084c9aad89778616595479e4270` passed `npm run check`,
+the release contract, and 184 tests locally, and GitHub Actions run
+[50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
+passed for that exact commit.
+
+The release tag, the GitHub release, and the published-asset re-download remain
+`NOT RUN`.
 
 ## v0.1.0 pre-release candidate rerun
 

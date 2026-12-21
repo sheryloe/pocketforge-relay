@@ -18,9 +18,11 @@ and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 ## 1. Candidate identity and repository state
 
 - [x] Record candidate version: PASS (`0.1.0`)
-- [ ] Record full candidate commit SHA: `NOT RUN` until the `release/v0.1.0`
-  verification branch passes CI, merges, and the exact remote `main` SHA is
-  re-read. The verified base is `07bdaec560f8e362c51f1038e5844c0cae0711a6`.
+- [x] Record full candidate commit SHA: PASS. The code candidate is
+  `9fd2ed713d827084c9aad89778616595479e4270` (184 tests locally;
+  [Actions run 50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)).
+  The tag targets the documentation-only merge commit that follows it, after
+  its own GitHub Actions run passes.
 - [x] Confirm the working tree is clean: PASS
 - [x] Confirm the readiness branch base and `origin/main` agree: PASS
   (`07bdaec560f8e362c51f1038e5844c0cae0711a6` on 2026-12-21)
@@ -33,8 +35,8 @@ and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 - [x] Clean dependency installation: PASS
 - [x] `npm run check`: PASS
 - [x] `npm test`: PASS (184 passed, 0 failed in a fresh local no-hardlinks clone
-  of `main` commit `07bdaec` on 2026-12-21; the merged-main GitHub Actions run
-  for the final candidate remains `NOT RUN` until this branch merges)
+  of `main` commit `07bdaec` on 2026-12-21, and 184 passed again on `9fd2ed7`
+  after the external diagnostic fixes merged)
 - [x] `npm run verify:release`: PASS (`v0.1.0` metadata and unpublished
   boundaries agree)
 - [x] Bundled demo from stopped server to downloaded artifact: PASS
