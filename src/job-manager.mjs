@@ -256,7 +256,7 @@ export class JobManager {
         await fs.cp(path.join(this.config.examplesDir, 'hello-web'), sourceDir, { recursive: true });
       } else {
         await runProcessStep({
-          step: { name: 'Clone repository', command: 'git', args: ['clone', '--depth', '1', '--single-branch', '--branch', job.ref, job.repository, 'source'] },
+          step: cloneRepositoryStep(job),
           cwd: workspace,
           timeoutMs: this.config.stepTimeoutMs,
           signal: job.controller.signal,
@@ -426,6 +426,11 @@ export async function removeOwnedJobDirectory(root, id) {
   if (!realTarget.startsWith(`${realRoot}${path.sep}`)) throw new Error('Job data directory escapes its relay root.');
   await fs.rm(quarantine, { recursive: true });
   return true;
+}
+
+export function cloneRepositoryStep({ ref, repository }) {
+  // Tags and other non-branch refs leave a detached HEAD; Git's multi-line advice about it is noise in job logs.
+  return { name: 'Clone repository', command: 'git', args: ['-c', 'advice.detachedHead=false', 'clone', '--depth', '1', '--single-branch', '--branch', ref, repository, 'source'] };
 }
 
 export async function resolveGitCommit({ sourceDir, timeoutMs, signal, onLog, runStep = runProcessStep }) {

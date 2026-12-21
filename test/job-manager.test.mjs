@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { JobManager, resolveGitCommit } from '../src/job-manager.mjs';
+import { JobManager, cloneRepositoryStep, resolveGitCommit } from '../src/job-manager.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -216,3 +216,9 @@ async function waitForFinal(manager, id) {
   }
   throw new Error('Timed out waiting for final job state.');
 }
+
+test('repository clone step silences detached-HEAD advice and keeps fixed arguments', () => {
+  const step = cloneRepositoryStep({ ref: 'v3.1.1', repository: 'https://github.com/example/project.git' });
+  assert.equal(step.command, 'git');
+  assert.deepEqual(step.args, ['-c', 'advice.detachedHead=false', 'clone', '--depth', '1', '--single-branch', '--branch', 'v3.1.1', 'https://github.com/example/project.git', 'source']);
+});
