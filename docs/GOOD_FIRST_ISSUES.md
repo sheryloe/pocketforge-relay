@@ -6,15 +6,19 @@ you can run. A maintainer confirms scope before implementation begins.
 
 ## Open starter tasks
 
-Opened on 2026-12-17 and assigned on 2026-12-21. Each one adds or fixes a single rule in
-[`src/failure-parsers.mjs`](../src/failure-parsers.mjs) with test cases in
-`test/failure-parsers.test.mjs`. The current results were observed by running
-the classifier on the example log lines in each issue.
+#27 and #29 were opened on 2026-12-17 and assigned on 2026-12-21. #38 and
+#39 were opened on 2026-12-21 from problems observed while recording the
+README demo and attempting a real CMake build. Parser tasks add or fix a
+single rule in [`src/failure-parsers.mjs`](../src/failure-parsers.mjs) with
+test cases in `test/failure-parsers.test.mjs`; their current results were
+observed by running the classifier on the example log lines in each issue.
 
 | Issue | Small outcome | Primary evidence |
 | --- | --- | --- |
 | [#27](https://github.com/sheryloe/pocketforge-relay/issues/27) | Add an `npm-missing-script` diagnostic | Failure-parser tests for both npm output forms |
 | [#29](https://github.com/sheryloe/pocketforge-relay/issues/29) | Add a `cmake-toolchain` diagnostic for missing compilers or generators | Failure-parser tests; `cmake-dependency` unchanged |
+| [#38](https://github.com/sheryloe/pocketforge-relay/issues/38) | Keep log timestamps on one line in 12-hour locales | 390 x 844 review in EN/KO/JA; no console overflow |
+| [#39](https://github.com/sheryloe/pocketforge-relay/issues/39) | Classify crashed CMake processes as `cmake-tool-crash` | Failure-parser tests; ordinary non-zero exits unchanged |
 
 ## Completed starter tasks
 
