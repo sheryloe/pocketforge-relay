@@ -8,6 +8,9 @@ test('classifies npm, Gradle, and CMake failures into fixed public diagnostics',
   });
   assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'SDK location not found. Define ANDROID_HOME.' }]).code, 'gradle-android-sdk');
   assert.equal(classifyBuildFailure('gradle-debug', [{ message: 'Compilation failed; see the compiler error output.' }]).code, 'gradle-compile');
+  assert.equal(classifyBuildFailure('npm-test', [{ message: 'npm ERR! code ELIFECYCLE' }]).code, 'npm-execution');
+  assert.equal(classifyBuildFailure('npm-test', [{ message: 'npm error code ELIFECYCLE' }]).code, 'npm-execution');
+  assert.equal(classifyBuildFailure('npm-test', [{ message: 'npm ERR! code ERESOLVE' }]).code, 'npm-dependency');
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'CMake Error: Could NOT find OpenSSL' }]).code, 'cmake-dependency');
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'fatal error: header.hpp: No such file' }]).code, 'cmake-compile');
 });

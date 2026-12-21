@@ -2,7 +2,7 @@ const RULES = Object.freeze({
   npm: [
     [/\b(?:ERESOLVE|EAI_AGAIN|ENOTFOUND|ECONNRESET|ETIMEDOUT)\b/i, 'dependency', 'npm-dependency', 'npm could not resolve or download a dependency.'],
     [/\b(?:not ok|test failed|tests? failed)\b/i, 'test', 'npm-test', 'The npm test command reported a failure.'],
-    [/\bnpm (?:ERR!|error)\b/i, 'execution', 'npm-execution', 'npm reported an execution failure.'],
+    [/\bnpm (?:ERR!|error\b)/i, 'execution', 'npm-execution', 'npm reported an execution failure.'],
   ],
   gradle: [
     [/(?:SDK location not found|ANDROID_HOME|ANDROID_SDK_ROOT)/i, 'environment', 'gradle-android-sdk', 'The Android SDK environment is unavailable or invalid.'],
