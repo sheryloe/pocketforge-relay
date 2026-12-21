@@ -7,4 +7,4 @@ const result = validateReleaseCandidate({
   changelog: await fs.readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8'),
 });
 
-console.log(`Release candidate contract: PASS (${result.tag})`);
+console.log(`Release ${result.published ? 'publication' : 'candidate'} contract: PASS (${result.tag})`);

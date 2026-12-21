@@ -1,6 +1,6 @@
 # PocketForge Relay v0.1.0: Orchestration Spine
 
-Pre-release candidate notes. No tag or GitHub release has been created.
+Published as Git tag `v0.1.0` on 2026-12-21 ([GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0)).
 
 PocketForge Relay v0.1.0 provides a mobile-first, provider-neutral control
 plane for the trusted repository `code -> build -> artifact -> verify` loop.
@@ -36,8 +36,10 @@ installable English, Korean, and Japanese PWA.
 
 The candidate was re-verified on 2026-12-21. After the two external
 diagnostic fixes merged, `main` at `9fd2ed7` passed 184 tests locally and in
-GitHub Actions. The tag will point at the documentation-only merge commit that
-follows it, and only after GitHub Actions passes for that exact commit.
+GitHub Actions. The `v0.1.0` tag points at `5a9c635`, the documentation-only merge
+commit that follows it; GitHub Actions run
+[50743766825](https://github.com/sheryloe/pocketforge-relay/actions/runs/50743766825)
+passed for that exact commit.
 
 ## Contributors
 

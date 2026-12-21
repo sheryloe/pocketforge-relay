@@ -8,6 +8,8 @@ Initial record: 2026-08-13
 
 Latest automated rerun: 2026-12-21
 
+Latest publication: `v0.1.0` on 2026-12-21
+
 ## Ten-unit release-readiness batch
 
 Tested source commit:
@@ -101,8 +103,26 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
-The release tag, the GitHub release, and the published-asset re-download remain
-`NOT RUN`.
+## v0.1.0 publication on 2026-12-21
+
+- Tag target: `5a9c635b505c9ab9a3ed2b62e93557e35a2ff297` (PR #34 merge, docs
+  only). GitHub Actions run
+  [50743766825](https://github.com/sheryloe/pocketforge-relay/actions/runs/50743766825)
+  passed for that exact commit before tagging.
+- Annotated tag object: `fab033c01c2e156aea63e65c540db5406b042f29`
+- GitHub release: [https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0), not a draft and not a pre-release.
+- Re-downloaded source archives:
+  - `v0.1.0.tar.gz`, 346181 bytes:
+    `0010370703006648365fc082e95266054b53b2cf50943b0cf63d9572d3a551dc`
+  - `v0.1.0.zip`, 402834 bytes:
+    `3e53308118753554721550e668a6a1732a0d9fd4042054887e4708639c7aaeb8`
+- The extracted tarball and `git -c core.autocrlf=false archive v0.1.0` were
+  identical across all 115 files (`diff -r` exit 0). The zip comment records
+  commit `5a9c635`.
+
+GitHub generates these archives on request, so their bytes may change later
+even though the tagged tree does not. Verify the tree, not only the archive
+digest.
 
 ## v0.1.0 pre-release candidate rerun
 

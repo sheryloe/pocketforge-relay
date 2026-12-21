@@ -39,7 +39,7 @@ The phone should command the development loop, not imitate a laptop.
 | How is it verified? | 180+ automated tests plus dated records that label every check `PASS`, `FAIL`, or `NOT RUN` |
 | Requirements | Node.js 22 or newer and Git; zero runtime npm dependencies |
 | UI languages | English, Korean, Japanese |
-| Status | Working MVP; `0.1.0` release candidate, not yet published as a GitHub release |
+| Status | Working MVP; [`v0.1.0`](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0) published as a GitHub release on 2026-12-21 |
 | License | Apache License 2.0 |
 
 ## What problem does PocketForge Relay solve?
@@ -261,8 +261,8 @@ the [open-source application brief](docs/OPEN_SOURCE_APPLICATION.md).
 
 ## Roadmap
 
-- **Now:** publish the first pre-release, keeping every external integration
-  claim tied to dated evidence.
+- **Now:** v0.1.0 is published; keep every external integration claim tied
+  to dated evidence.
 - **Next:** collect bounded pilot reports, review external contributions
   quickly, and grow adapter conformance tests.
 - **Later:** agent-assisted repair branches, signed user/device pairing,
