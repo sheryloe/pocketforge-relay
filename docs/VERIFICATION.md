@@ -103,6 +103,26 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## Real CMake build attempt on 2026-12-21
+
+A fresh clone of `main` at `637b2d35b981fbfd890e37b392c4581a1ac5a73d` ran the
+relay with `CMAKE_GENERATOR=MinGW Makefiles` and submitted one protocol-v1
+`cmake-release` job for the public repository `jarro2783/cxxopts` at tag
+`v3.1.1` (resolved commit `eb787304d67ec22f7c3a184ee8b4c481d04357fd`).
+
+- Clone and commit resolution: PASS
+- Configure step: `FAIL`. `cmake` exited with `3221226505` (`0xC0000409`)
+  before printing any output, and the relay classified it as `cmake-unknown`.
+- The relay is not the cause. The same configure command crashed identically
+  when run directly from PowerShell with the full user environment, with the
+  `MinGW Makefiles`, `Ninja`, and default generators. The host's CMake is the
+  pre-release `4.2.0-rc1`.
+- The failed job still returned its `build-summary.json`, and its download
+  digest matched.
+
+A real project-specific CMake build therefore remains `NOT RUN` as a `PASS`
+claim. It needs a host with a stable CMake release.
+
 ## README demo recording on 2026-12-21
 
 `docs/assets/demo.gif` (390 x 844, 20.2 s, 2,091,309 bytes) was recorded from a
