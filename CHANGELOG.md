@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 - Quieter clone logs and a CMake host check
+
+- Silence Git's detached-HEAD advice when a job clones a tag, which removed
+  about a dozen advice lines from every tagged-ref job log.
+- Record a real `cmake-release` attempt against `jarro2783/cxxopts` `v3.1.1`:
+  clone passed, and configure failed because the host's CMake `4.2.0-rc1`
+  crashes even outside the relay.
+
 ## 2026-12-21 - README demo
 
 - Add a 20-second phone-size recording of tag `v0.1.0` to the top of the
@@ -168,7 +176,9 @@ once releases are published.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- Jobs that clone a tag no longer log Git's detached-HEAD advice.
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 
