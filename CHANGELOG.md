@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21 - v0.1.0 published
+
+- Tag `v0.1.0` on `5a9c635` and publish the [GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0) after
+  GitHub Actions passed for that exact commit.
+- Re-download both source archives and confirm the tarball matches
+  `git archive v0.1.0` file for file.
+- Let the release contract accept a published state that requires a dated
+  changelog section and drops the unpublished claim.
+
 ## 2026-12-21 - v0.1.0 candidate verification
 
 - Re-verify `main` (`07bdaec`) from a fresh `--no-hardlinks` clone: clean
@@ -153,6 +162,12 @@ once releases are published.
 
 ## [Unreleased]
 
+Nothing yet.
+
+No Git tag or GitHub release is represented by this `Unreleased` section.
+
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - Authenticated protocol-v1 capability discovery with strict built-in adapter
@@ -224,4 +239,5 @@ once releases are published.
 - The process runner is not a hardened sandbox and is limited to trusted
   repositories and trusted networks.
 
-No Git tag or GitHub release is represented by this `Unreleased` section.
+[Unreleased]: https://github.com/sheryloe/pocketforge-relay/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0

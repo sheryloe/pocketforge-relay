@@ -1,8 +1,9 @@
 # Release Readiness Checklist
 
-This checklist prepares the first GitHub release without declaring one. The
-current state is **Unreleased** even though `package.json` contains a version.
-A version field alone is not a Git tag or published GitHub release.
+This checklist gated the first GitHub release. `v0.1.0` was published on
+2026-12-21 as an annotated tag on `5a9c635` and a
+[GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0). A version field alone is not a Git tag
+or published GitHub release.
 
 ## Status vocabulary
 
@@ -111,10 +112,12 @@ evidence path or URL in [`VERIFICATION.md`](VERIFICATION.md).
 - [x] Workflow URL and immutable candidate SHA are recorded: PASS
 - [x] Release notes are derived from the `Unreleased` changelog entries: PASS
 - [x] License and known limitations appear in the release notes: PASS
-- [ ] Annotated tag and GitHub release are created only after all blocking gates
-  pass: `NOT RUN`
-- [ ] Published assets are downloaded again and their digests checked:
-  `NOT RUN`
+- [x] Annotated tag and GitHub release are created only after all blocking gates
+  pass: PASS (tag object `fab033c`, target `5a9c635`, after
+  [Actions run 50743766825](https://github.com/sheryloe/pocketforge-relay/actions/runs/50743766825))
+- [x] Published assets are downloaded again and their digests checked: PASS
+  (source tarball `0010370703006648...`, zip `3e53308118753554...`; the tarball
+  matches `git archive v0.1.0` file for file)
 
 Do not create a tag or GitHub release while this checklist is being drafted.
 Those are explicit external writes and belong to the final, approved release
