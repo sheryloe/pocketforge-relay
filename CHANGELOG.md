@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 - README demo
+
+- Add a 20-second phone-size recording of tag `v0.1.0` to the top of the
+  EN/KO/JA READMEs, ending on a `PASS` / `NOT RUN` evidence card.
+- Add a latest-release badge.
+
 ## 2026-12-21 - v0.1.0 published
 
 - Tag `v0.1.0` on `5a9c635` and publish the [GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0) after

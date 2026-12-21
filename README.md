@@ -5,6 +5,7 @@
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 [![CI](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sheryloe/pocketforge-relay)](https://github.com/sheryloe/pocketforge-relay/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)
 ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
@@ -17,6 +18,15 @@ evidence, and it treats AI-generated proposals as untrusted input that must pass
 the same allowlists and human approval as everything else.
 
 The phone should command the development loop, not imitate a laptop.
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="300" alt="Demo: PocketForge Relay v0.1.0 at phone size, from language switch to three verified artifacts">
+</p>
+
+*A 20-second recording of tag `v0.1.0` in a browser at phone size (390 x 844):
+switch language, connect with a token, launch the bundled demo, follow the live
+log, and retrieve three artifacts. It is not a physical-phone install; the
+Android device loop is still `NOT RUN`.*
 
 [At a glance](#at-a-glance) ·
 [Quick start](#quick-start) ·
