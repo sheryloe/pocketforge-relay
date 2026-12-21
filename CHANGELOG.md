@@ -9,6 +9,9 @@
   WCAG AA 4.5:1 contrast ratio; the lowest measured ratio was 3.31:1 before
   the change and 5.12:1 after it.
 - Confirm the pilot-report and good-first-issue forms render on GitHub.
+- Merge two first-time external contributions: legacy `npm ERR!` lines now
+  classify as `npm-execution` (#31, closes #26), and Java version mismatches
+  classify as the new `gradle-jdk` environment diagnostic (#32, closes #28).
 
 ## 2026-12-17 - Answer-engine README and contributor refresh
 
@@ -157,7 +160,8 @@ once releases are published.
 - Bounded append-only job event logs with authenticated history reads that
   remain available after relay restart.
 - Fixed, non-reflective npm, Android Gradle, and CMake failure diagnostics in
-  failed job state and build summaries.
+  failed job state and build summaries, including a `gradle-jdk` diagnostic
+  for Java version mismatches.
 - Collection-time SHA-256 digests in local artifact state and authenticated
   download response headers.
 - Pre-download identity, metadata, and SHA-256 verification that rejects changed
@@ -184,6 +188,8 @@ once releases are published.
 
 ### Fixed
 
+- Legacy `npm ERR!` log lines classify as `npm-execution` instead of
+  `npm-unknown`.
 - Quiet metadata text (job sources, presets, times, log timestamps, artifact
   digests) now meets the WCAG AA 4.5:1 contrast ratio on every panel surface.
 

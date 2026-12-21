@@ -28,6 +28,8 @@ Before submitting an application, attach observed and dated evidence such as rel
 | 2026-09-04 | First external pull request | An external contributor opened PR #25 for starter issue #13, adding EN/KO/JA semantic markers for the container and live-Actions claims; on 2026-12-14 a local trial merge onto `main` had no conflicts and `npm run check` plus 184 tests passed | [PR #25](https://github.com/sheryloe/pocketforge-relay/pull/25), [issue #13](https://github.com/sheryloe/pocketforge-relay/issues/13) |
 | 2026-12-14 | First external contribution merged | PR #25 was merged to `main` as `e465914`; GitHub Actions CI passed on the merge commit | [PR #25](https://github.com/sheryloe/pocketforge-relay/pull/25), [Actions run 49224478206](https://github.com/sheryloe/pocketforge-relay/actions/runs/49224478206) |
 | 2026-12-17 | Contributor entry paths refreshed | All earlier starter issues were closed, so four new failure-parser starter issues were opened from observed classifier results | [Issues #26-#29](GOOD_FIRST_ISSUES.md) |
+| 2026-12-21 | Second and third external contributors merged | Two first-time contributors fixed starter issues #26 and #28 in PRs #31 and #32. Each passed GitHub Actions after workflow approval and a local combined run of 184 tests; they merged as `0e0bcab` and `9fd2ed7` | [PR #31](https://github.com/sheryloe/pocketforge-relay/pull/31), [PR #32](https://github.com/sheryloe/pocketforge-relay/pull/32), [Actions run 50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616) |
+| 2026-12-21 | v0.1.0 candidate re-verified | A fresh clone of `07bdaec` passed installation, syntax checks, the release contract, 184 tests, a real bundled-demo run with three digest matches, and a 390 x 844 EN/KO/JA browser review; one contrast defect was found and fixed in PR #33 | [PR #33](https://github.com/sheryloe/pocketforge-relay/pull/33), [`VERIFICATION.md`](VERIFICATION.md) |
 
 These entries show repository maintenance and local/browser verification. They
 do not establish downloads, active installations, sustained external
@@ -36,8 +38,9 @@ contribution, or physical-device operation.
 ## Current gaps
 
 - No GitHub release, download history, or active opt-in relay count exists yet.
-- One external pull request (PR #25) has been merged; no second external
-  contributor or downstream adapter has been observed yet.
+- Three external contributors have merged one pull request each (PRs #25,
+  #31, and #32), all on bounded starter issues. No repeat contributor or
+  downstream adapter has been observed yet.
 - A dependency-free pinned external Node.js syntax/FIFO pilot passed; its
   upstream dependency-based `npm test` remains `NOT RUN` because that revision
   has no lockfile.
