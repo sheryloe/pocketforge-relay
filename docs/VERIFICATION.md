@@ -6,7 +6,7 @@ the configured relay key, not public-key signer identity or external provenance.
 
 Initial record: 2026-08-13
 
-Latest automated rerun: 2026-09-08
+Latest automated rerun: 2026-12-21
 
 ## Ten-unit release-readiness batch
 
@@ -35,6 +35,68 @@ git diff --check
 - Public branch push, GitHub Actions for this batch, PR review, merge, remote
   clean clone, annotated tag, GitHub pre-release, and asset re-download:
   `NOT RUN` pending separate external actions and approvals
+
+## v0.1.0 candidate rerun on 2026-12-21
+
+Tested source commit:
+`07bdaec560f8e362c51f1038e5844c0cae0711a6` (`main` after PR #30)
+
+Environment: Windows 11, Node.js v24.15.0.
+
+The commit was cloned with `--no-hardlinks` into a new temporary directory:
+
+```powershell
+npm ci --ignore-scripts
+npm run check
+npm run verify:release
+npm test
+git diff --check
+```
+
+- Clean dependency installation: PASS (0 vulnerabilities)
+- Syntax checks: PASS
+- Release contract: PASS (`v0.1.0`)
+- Automated tests: 184 passed, 0 failed
+- `git diff --check` and clean status after verification: PASS
+
+The clean clone then started the real server from a stopped state. Health
+returned 200, an unauthenticated job list returned 401, and protocol-v1 job
+`5c316542-91bd-4679-abc7-c0b201b7be38` succeeded with exit code 0. Every
+authenticated download returned 200 and its manifest digest, `X-Artifact-SHA256`
+header, and downloaded-file SHA-256 matched:
+
+- `build-summary.json`:
+  `d565e29196d142e5f705efec26c261f8ef32fc670d884ef463f474db75e8f586`
+- `build-report.json`:
+  `4a76d01bb117f96e51e2235b6c481c540da4136fc498e8f24fc557d75d820136`
+- `index.html`:
+  `ea5a345a753193de032169b4ec3a1d6620233e326c17d2fa873818454d4034ff`
+
+A second demo job launched from the PWA also succeeded.
+
+Browser review at 390 x 844 in an in-app Chromium browser:
+
+- English, Korean, and Japanese: document width 390 px, no element outside the
+  viewport, idle and with job history: PASS
+- Locale persisted across reload; `localStorage` held only `pocketforge.locale`;
+  `sessionStorage` held only the tab-scoped bearer token; the token never
+  appeared in the URL: PASS
+- Keyboard: the first eight tab stops showed a visible outline or focus ring:
+  PASS
+- Labels: 0 unlabeled inputs, 0 nameless buttons, 0 images without `alt`: PASS
+- Text contrast over 109 visible text elements per locale: `FAIL` at first
+  (23 quiet metadata elements at 3.31-3.91:1). After `--quiet` changed from
+  `#65738e` to `#8693ae` and log timestamps and the empty console hint used it,
+  the minimum became 5.12:1 in every locale: PASS
+- Touch targets: language segments 38 px and job refresh 34 px, above the
+  WCAG 2.2 AA 24 px minimum and below the 44 px recommendation
+
+GitHub issue forms were opened while signed in as the maintainer. The chooser
+lists the adapter, bug, good-first-issue, and pilot forms, and the pilot and
+good-first-issue forms rendered their required fields. Nothing was submitted.
+
+The merged-main GitHub Actions run for the final candidate, the release tag,
+the GitHub release, and the published-asset re-download remain `NOT RUN`.
 
 ## v0.1.0 pre-release candidate rerun
 

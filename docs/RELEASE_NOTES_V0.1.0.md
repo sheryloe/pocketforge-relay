@@ -21,18 +21,20 @@ installable English, Korean, and Japanese PWA.
 
 ## Executed evidence
 
-- clean local candidate clone, syntax checks, release-metadata contract, and 184
-  automated tests: `PASS`
+- fresh `--no-hardlinks` clone of `main` (`07bdaec`), clean install, syntax
+  checks, release-metadata contract, and 184 automated tests: `PASS`
 - bundled demo build and artifact collection: `PASS`
 - clean, commit-pinned external `yocto-queue` clone, dependency install, tests,
   and artifact digest: `PASS`
 - one allowlisted live GitHub Actions dispatch, terminal observation, log and
   artifact collection, and SHA-256 re-download verification: `PASS`
-- mobile PWA review at 390 x 844 in English, Korean, and Japanese: `PASS`
+- mobile PWA review at 390 x 844 in English, Korean, and Japanese, including
+  overflow, locale persistence, keyboard focus, labels, and text contrast:
+  `PASS` after raising the quiet metadata text contrast to at least 5.12:1
 
-The readiness branch passed from a fresh `--no-hardlinks` local clone on
-2026-09-08. The immutable merged `origin/main` SHA and remote clean-checkout
-rerun remain `NOT RUN` until the branch is published, reviewed, and merged.
+The candidate was re-verified on 2026-12-21. The tag will point at the merged
+`main` commit that contains this verification record, and only after GitHub
+Actions passes for that exact commit.
 
 ## Known limitations
 

@@ -12,17 +12,18 @@ A version field alone is not a Git tag or published GitHub release.
   observed.
 - `NOT RUN`: not executed for the candidate commit; include the reason.
 
-Candidate checklist updated: 2026-09-08. Commands, immutable SHAs, run links,
+Candidate checklist updated: 2026-12-21. Commands, immutable SHAs, run links,
 and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 
 ## 1. Candidate identity and repository state
 
 - [x] Record candidate version: PASS (`0.1.0`)
-- [ ] Record full candidate commit SHA: `NOT RUN` until the current readiness
-  branch passes CI, merges, and the exact remote `main` SHA is re-read.
+- [ ] Record full candidate commit SHA: `NOT RUN` until the `release/v0.1.0`
+  verification branch passes CI, merges, and the exact remote `main` SHA is
+  re-read. The verified base is `07bdaec560f8e362c51f1038e5844c0cae0711a6`.
 - [x] Confirm the working tree is clean: PASS
 - [x] Confirm the readiness branch base and `origin/main` agree: PASS
-  (`d63fc90ab6565e87e22253ac145f768dbced1442` before this batch)
+  (`07bdaec560f8e362c51f1038e5844c0cae0711a6` on 2026-12-21)
 - [x] Review every candidate diff for secrets and unrelated files: PASS
 - [x] Confirm version, changelog, tag, and release title will agree: PASS
   (`0.1.0`, intended `v0.1.0`; changelog remains `Unreleased` until approval)
@@ -32,7 +33,8 @@ and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 - [x] Clean dependency installation: PASS
 - [x] `npm run check`: PASS
 - [x] `npm test`: PASS (184 passed, 0 failed in a fresh local no-hardlinks clone
-  of readiness commit `26208a4c`; remote merged-main rerun remains `NOT RUN`)
+  of `main` commit `07bdaec` on 2026-12-21; the merged-main GitHub Actions run
+  for the final candidate remains `NOT RUN` until this branch merges)
 - [x] `npm run verify:release`: PASS (`v0.1.0` metadata and unpublished
   boundaries agree)
 - [x] Bundled demo from stopped server to downloaded artifact: PASS
@@ -74,17 +76,29 @@ evidence path or URL in [`VERIFICATION.md`](VERIFICATION.md).
 ## 4. User and contributor experience
 
 - [x] Quick start works from a clean checkout: PASS
-- [ ] PWA layout is inspected in the Codex in-app browser: `NOT RUN`
-- [ ] English, Korean, and Japanese UI states are inspected at mobile width with
-  no horizontal overflow: `NOT RUN`
-- [ ] Locale selection persists across refresh while approval secrets do not:
-  `NOT RUN`
+- [x] PWA layout is inspected in an in-app Chromium browser: PASS (390 x 844,
+  idle, connected, and with restored and newly launched demo jobs)
+- [x] English, Korean, and Japanese UI states are inspected at mobile width with
+  no horizontal overflow: PASS (document and viewport width both 390 px; no
+  element outside the viewport in any locale)
+- [x] Locale selection persists across refresh while approval secrets do not:
+  PASS (the selected locale survived a reload; `localStorage` held only
+  `pocketforge.locale` and `sessionStorage` held only the tab-scoped bearer
+  token. Approval flows were disabled, so approval-secret absence relies on the
+  automated contract.)
 - [x] Android privacy disclosure and explicit evidence-deletion confirmation are
   reviewed in every supported language: PASS (automated contract)
-- [ ] Keyboard, focus, labels, contrast, and touch targets are reviewed:
-  `NOT RUN`
+- [x] Keyboard, focus, labels, contrast, and touch targets are reviewed: PASS
+  after one fix. Tab order reached the first eight controls with a visible
+  outline or focus ring; no unlabeled input or nameless button was found; icon
+  buttons carry accessible names. Quiet metadata text measured 3.31:1 and was
+  raised to at least 5.12:1 across all sampled visible text. The language
+  segment buttons (38 px) and job refresh button (34 px) meet the WCAG 2.2 AA
+  24 px target minimum but not the 44 px recommendation.
 - [x] Contribution and security-reporting links resolve: PASS
-- [ ] Pilot and good-first-issue forms render in GitHub: `NOT RUN`
+- [x] Pilot and good-first-issue forms render in GitHub: PASS (all four forms
+  appear in the template chooser; the pilot and good-first-issue forms render
+  their required fields. Nothing was submitted.)
 - [x] Repository description has no typo and describes the control-plane scope:
   PASS
 - [x] Topics, license, homepage, and issue settings are reviewed: PASS

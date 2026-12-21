@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-21 - v0.1.0 candidate verification
+
+- Re-verify `main` (`07bdaec`) from a fresh `--no-hardlinks` clone: clean
+  install, syntax checks, release contract, 184 tests, bundled-demo artifact
+  digests, and a 390 x 844 browser review in English, Korean, and Japanese.
+- Raise the quiet metadata text colour so every sampled visible label meets the
+  WCAG AA 4.5:1 contrast ratio; the lowest measured ratio was 3.31:1 before
+  the change and 5.12:1 after it.
+- Confirm the pilot-report and good-first-issue forms render on GitHub.
+
 ## 2026-12-17 - Answer-engine README and contributor refresh
 
 - Restructure the EN/KO/JA READMEs around a one-sentence definition, an
@@ -171,6 +181,11 @@ once releases are published.
   link-parity checks.
 - Architecture, protocol, configuration, threat-model, contribution, and
   verification documentation.
+
+### Fixed
+
+- Quiet metadata text (job sources, presets, times, log timestamps, artifact
+  digests) now meets the WCAG AA 4.5:1 contrast ratio on every panel surface.
 
 ### Security
 
