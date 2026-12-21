@@ -5,6 +5,7 @@
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
 [![CI](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sheryloe/pocketforge-relay)](https://github.com/sheryloe/pocketforge-relay/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)
 ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
@@ -17,6 +18,15 @@ PC, 자체 호스팅 러너 또는 클라우드 러너에서 실행됩니다.**
 허용 목록과 사람의 승인을 거치게 합니다.
 
 휴대전화는 노트북을 흉내 내는 대신 개발 루프를 지휘해야 합니다.
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="300" alt="데모: 휴대전화 크기 화면에서 언어 전환부터 산출물 3개 확인까지 진행하는 PocketForge Relay v0.1.0">
+</p>
+
+*`v0.1.0` 태그를 휴대전화 크기(390 x 844) 브라우저에서 20초 동안 녹화한
+화면입니다. 언어를 바꾸고, 토큰으로 연결하고, 내장 데모를 실행한 뒤 실시간
+로그를 보고 산출물 3개를 받습니다. 실제 휴대전화에 설치한 화면은 아니며,
+Android 기기 루프는 아직 `NOT RUN`입니다.*
 
 [한눈에 보기](#한눈에-보기) ·
 [빠른 시작](#빠른-시작) ·

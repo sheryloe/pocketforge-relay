@@ -103,6 +103,31 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## README demo recording on 2026-12-21
+
+`docs/assets/demo.gif` (390 x 844, 20.2 s, 2,091,309 bytes) was recorded from a
+fresh `--no-hardlinks` clone of tag `v0.1.0`
+(`5a9c635b505c9ab9a3ed2b62e93557e35a2ff297`).
+
+- Preflight on that clone: `npm ci --ignore-scripts` (0 vulnerabilities),
+  `npm run check`, `npm run verify:release`, and 184 tests: PASS
+- The relay started with a fresh random token and an empty data directory on
+  `127.0.0.1`. Headless Microsoft Edge with English UI fonts emulated a
+  390 x 844 mobile viewport over the Chrome DevTools Protocol and captured each
+  frame; the GIF was assembled from those frames without editing their content.
+- Recorded job `488984c1` went from running to `succeeded` and returned
+  `build-summary.json`, `build-report.json`, and `index.html`.
+- After recording, the URL contained no token, `localStorage` held only
+  `pocketforge.locale`, `sessionStorage` held only the tab-scoped token, and
+  the token never appeared in page markup; the token field shows only masked
+  characters.
+- Tap circles and the closing evidence card were drawn onto the frames. The
+  card states `PWA → bundled demo → artifacts: PASS` and
+  `Android device loop: NOT RUN`, following [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
+
+This proves the local browser flow at phone size. It does not prove an
+installed phone PWA, cross-device LAN access, or any Android device step.
+
 ## v0.1.0 publication on 2026-12-21
 
 - Tag target: `5a9c635b505c9ab9a3ed2b62e93557e35a2ff297` (PR #34 merge, docs

@@ -5,6 +5,7 @@
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
 [![CI](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/sheryloe/pocketforge-relay/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sheryloe/pocketforge-relay)](https://github.com/sheryloe/pocketforge-relay/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)
 ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
@@ -19,6 +20,15 @@
 
 スマートフォンはノート PC をまねるのではなく、開発ループを指揮する
 べきです。
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="300" alt="デモ: スマートフォン相当の画面で言語切り替えから 3 つの成果物の確認まで進む PocketForge Relay v0.1.0">
+</p>
+
+*タグ `v0.1.0` をスマートフォン相当の画面サイズ（390 x 844）のブラウザで
+20 秒間録画したものです。言語を切り替え、トークンで接続し、内蔵デモを実行して
+ライブログを確認し、3 つの成果物を取得します。実機スマートフォンへの
+インストールではなく、Android デバイスループは引き続き `NOT RUN` です。*
 
 [ひと目でわかる概要](#ひと目でわかる概要) ·
 [クイックスタート](#クイックスタート) ·
