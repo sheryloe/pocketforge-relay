@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 - v0.1.2 candidate
+
+- Prepare the `0.1.2` patch: bump every displayed version and the service
+  worker cache name, and add [release notes](docs/RELEASE_NOTES_V0.1.2.md).
+
 ## 2026-12-30 - Failure reasons on the phone
 
 - Show why a job failed above its log, in English, Korean, and Japanese. The

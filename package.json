@@ -1,6 +1,6 @@
 {
   "name": "pocketforge-relay",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An open, mobile-first control plane for the code to build to artifact to verify loop.",
   "type": "module",
   "private": false,
