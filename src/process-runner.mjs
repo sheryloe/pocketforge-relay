@@ -35,6 +35,8 @@ export function runProcessStep({ step, cwd, timeoutMs, signal, onLog, environmen
     onLog('system', `$ ${[step.command, ...step.args].map(v => /\s/.test(v) ? JSON.stringify(v) : v).join(' ')}`);
     let settled = false;
     let forceKillTimer;
+    let releaseTimer;
+    let timedOut = false;
     const childEnvironment = buildChildEnvironment(environment);
     const invocation = processInvocation(step, cwd, childEnvironment);
     const child = spawn(invocation.command, invocation.args, {
@@ -46,13 +48,21 @@ export function runProcessStep({ step, cwd, timeoutMs, signal, onLog, environmen
     });
     const flushers = [capture(child.stdout, 'stdout', onLog), capture(child.stderr, 'stderr', onLog)];
     let terminationRequested = false;
-    const requestTermination = () => { if (!terminationRequested) { terminationRequested = true; forceKillTimer = terminateProcessTree(child, childEnvironment); } };
-    const timeout = setTimeout(() => { onLog('system', `Step exceeded ${timeoutMs} ms and was terminated.`); requestTermination(); }, timeoutMs);
+    // A leftover background process can hold the output pipes open after the step itself is gone, which would delay 'close' forever.
+    const releaseOutput = () => { releaseTimer ??= setTimeout(() => { child.stdout?.destroy(); child.stderr?.destroy(); }, 1_000); };
+    const requestTermination = () => {
+      if (terminationRequested) return;
+      terminationRequested = true;
+      forceKillTimer = terminateProcessTree(child, childEnvironment);
+      if (child.exitCode !== null || child.signalCode !== null) releaseOutput();
+    };
+    const timeout = setTimeout(() => { timedOut = true; onLog('system', `Step exceeded ${timeoutMs} ms and was terminated.`); requestTermination(); }, timeoutMs);
     const onAbort = () => { onLog('system', 'Cancellation requested. Terminating the active process.'); requestTermination(); };
     signal?.addEventListener('abort', onAbort, { once: true });
-    const finish = (fn) => { if (settled) return; settled = true; clearTimeout(timeout); clearTimeout(forceKillTimer); signal?.removeEventListener('abort', onAbort); fn(); };
+    const finish = (fn) => { if (settled) return; settled = true; clearTimeout(timeout); clearTimeout(forceKillTimer); clearTimeout(releaseTimer); signal?.removeEventListener('abort', onAbort); fn(); };
     child.on('error', e => finish(() => reject(new Error(`Unable to start ${step.command}: ${e.message}`))));
-    child.on('close', (code, sig) => { flushers.forEach(f => f()); finish(() => signal?.aborted ? reject(abortError()) : code === 0 ? resolve({ code: 0, signal: sig }) : reject(new Error(`${step.name} failed with ${code == null ? `signal ${sig}` : `exit code ${code}`}.`))); });
+    child.on('exit', () => { if (terminationRequested) releaseOutput(); });
+    child.on('close', (code, sig) => { flushers.forEach(f => f()); finish(() => signal?.aborted ? reject(abortError()) : timedOut ? reject(timeoutError(step.name, timeoutMs)) : code === 0 ? resolve({ code: 0, signal: sig }) : reject(new Error(`${step.name} failed with ${code == null ? `signal ${sig}` : `exit code ${code}`}.`))); });
   });
 }
 
@@ -133,4 +143,5 @@ function terminateDirectChild(child) {
   timer.unref();
   return timer;
 }
+function timeoutError(name, timeoutMs) { const e = new Error(`${name} timed out after ${timeoutMs} ms.`); e.code = 'STEP_TIMEOUT'; return e; }
 function abortError() { const e = new Error('Job cancelled.'); e.name = 'AbortError'; return e; }

@@ -297,7 +297,7 @@ export class JobManager {
         job.exitCode = 1;
         job.error = safeJobError(error);
         this.addLog(job, 'stderr', job.error);
-        job.failure = classifyBuildFailure(job.presetId, job.logs);
+        job.failure = classifyBuildFailure(job.presetId, job.logs, { timedOut: error?.code === 'STEP_TIMEOUT' });
         finalStatus = 'failed';
       }
     }

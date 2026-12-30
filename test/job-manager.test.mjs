@@ -39,6 +39,21 @@ test('bundled demo completes workspace-to-artifact loop with redacted logs', asy
   }
 });
 
+test('a job whose step times out fails with a timeout diagnostic', async () => {
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-timeout-'));
+  const manager = new JobManager(makeConfig({ dataDir, stepTimeoutMs: 1 }));
+  try {
+    const created = manager.createJob({ sourceType: 'demo', presetId: 'demo-web', label: 'Timeout' });
+    const completed = await waitForFinal(manager, created.id);
+    assert.equal(completed.status, 'failed');
+    assert.equal(completed.error, 'Build bundled demo timed out after 1 ms.');
+    assert.equal(completed.failure.code, 'runner-timeout');
+  } finally {
+    await manager.shutdown();
+    await fs.rm(dataDir, { recursive: true, force: true });
+  }
+});
+
 test('queue capacity rejects excess work and async shutdown waits for the active process', async () => {
   const sandbox = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-shutdown-'));
   const dataDir = path.join(sandbox, 'data');

@@ -37,6 +37,47 @@ test('child processes receive only the bounded OS and toolchain environment', as
   assert.equal(output.lcSecret, undefined);
 });
 
+test('a step that exceeds its limit reports the timeout instead of an exit code', async () => {
+  const logs = [];
+  await assert.rejects(
+    runProcessStep({
+      step: { name: 'Run tests', command: process.execPath, args: ['-e', 'setInterval(() => {}, 1000)'] },
+      cwd: process.cwd(),
+      timeoutMs: 1_000,
+      onLog: (channel, message) => logs.push({ channel, message }),
+    }),
+    error => error.code === 'STEP_TIMEOUT' && error.message === 'Run tests timed out after 1000 ms.',
+  );
+  assert.ok(logs.some(entry => entry.message === 'Step exceeded 1000 ms and was terminated.'));
+});
+
+test('a timed-out step never succeeds when it handles termination and exits with zero', { skip: process.platform === 'win32' }, async () => {
+  await assert.rejects(
+    runProcessStep({
+      step: { name: 'Run tests', command: process.execPath, args: ['-e', "process.on('SIGTERM', () => process.exit(0)); setInterval(() => {}, 1000)"] },
+      cwd: process.cwd(),
+      timeoutMs: 1_500,
+      onLog: () => {},
+    }),
+    { code: 'STEP_TIMEOUT' },
+  );
+});
+
+test('a background process holding the output cannot keep a step open past its limit', async () => {
+  const background = "require('child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 15000)'], { stdio: ['ignore', 'inherit', 'inherit'], detached: true, windowsHide: true }).unref(); process.exit(0)";
+  const started = Date.now();
+  await assert.rejects(
+    runProcessStep({
+      step: { name: 'Run tests', command: process.execPath, args: ['-e', background] },
+      cwd: process.cwd(),
+      timeoutMs: 2_000,
+      onLog: () => {},
+    }),
+    { code: 'STEP_TIMEOUT' },
+  );
+  assert.ok(Date.now() - started < 10_000);
+});
+
 test('Windows runs npm.cmd through an absolute COMSPEC invocation', { skip: process.platform !== 'win32' }, async () => {
   const logs = [];
   await runProcessStep({
