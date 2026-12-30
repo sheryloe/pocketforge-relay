@@ -29,6 +29,9 @@ When a step runs longer than `STEP_TIMEOUT_MS`, the job fails with `npm-timeout`
 This result depends on the time limit alone. Log content and the exit code of
 the stopped process do not change it.
 
+The PWA shows a failed job's category as one sentence in English, Korean, or
+Japanese, followed by the fixed code and the relay's error message.
+
 Current categories cover common dependency, environment, test, configuration,
 compile/link, and generic execution signatures. A classification is navigation
 evidence, not a root-cause proof: maintainers must review the underlying
