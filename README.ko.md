@@ -49,7 +49,7 @@ Android 기기 루프는 아직 `NOT RUN`입니다.*
 | 어떻게 검증하나요? | 자동 테스트 180개 이상과, 모든 확인 항목을 `PASS`·`FAIL`·`NOT RUN`으로 표시한 날짜별 기록 |
 | 요구 사항 | Node.js 22 이상, Git. 런타임 npm 의존성 0개 |
 | UI 언어 | 영어, 한국어, 일본어 |
-| 상태 | 동작하는 MVP. [`v0.1.1`](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1)을 2026-12-28에 GitHub 릴리스로 게시 |
+| 상태 | 동작하는 MVP. [`v0.1.2`](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2)를 2026-12-30에 GitHub 릴리스로 게시 |
 | 라이선스 | Apache License 2.0 |
 
 ## PocketForge Relay는 어떤 문제를 해결하나요?
@@ -261,7 +261,7 @@ AI 도구 지원을 받게 되면, 결과를 테스트와 증거로 확인할 �
 
 ## 로드맵
 
-- **현재:** v0.1.1을 게시했습니다. 모든 외부 통합 주장을 날짜가 있는
+- **현재:** v0.1.2를 게시했습니다. 모든 외부 통합 주장을 날짜가 있는
   증거에 계속 연결합니다.
 - **다음:** 제한된 파일럿 보고서를 모으고, 외부 기여를 빠르게 검토하며,
   어댑터 적합성 테스트를 늘립니다.

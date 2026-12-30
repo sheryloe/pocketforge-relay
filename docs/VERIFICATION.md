@@ -103,6 +103,22 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## v0.1.2 publication on 2026-12-30
+
+- Tag target: `068e69159674f74c04765cf2c227498574efeab0` (PR #61 merge). Its
+  tree is identical to the tested PR head `06d0e2d`, and GitHub Actions run
+  [52657674802](https://github.com/sheryloe/pocketforge-relay/actions/runs/52657674802)
+  passed for that exact commit before tagging.
+- Annotated tag object: `c08e8eff5c3260efe375fa7bae0a3ad24eed0b1e`
+- GitHub release: [https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2), not a draft and not a pre-release.
+- Re-downloaded source archives:
+  - `v0.1.2.tar.gz`, 2438351 bytes:
+    `46313eb15a9a0bd5a5141c5689a590e958106a8fbfaeda59756d41a1632376e3`
+  - `v0.1.2.zip`, 2499744 bytes:
+    `16ab5298884bce2999c0de8a4c969dea0dfb818baf4e70760085ea2882115426`
+- Both extracted archives and `git -c core.autocrlf=false archive v0.1.2` were
+  identical across all 118 files.
+
 ## v0.1.2 candidate self-pilot on 2026-12-30
 
 Relays running the `0.1.2` candidate `2a963d7921e5207f7e408924f9cc8e1eabe29afd`

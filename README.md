@@ -49,7 +49,7 @@ Android device loop is still `NOT RUN`.*
 | How is it verified? | 180+ automated tests plus dated records that label every check `PASS`, `FAIL`, or `NOT RUN` |
 | Requirements | Node.js 22 or newer and Git; zero runtime npm dependencies |
 | UI languages | English, Korean, Japanese |
-| Status | Working MVP; [`v0.1.1`](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1) published as a GitHub release on 2026-12-28 |
+| Status | Working MVP; [`v0.1.2`](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2) published as a GitHub release on 2026-12-30 |
 | License | Apache License 2.0 |
 
 ## What problem does PocketForge Relay solve?
@@ -271,7 +271,7 @@ the [open-source application brief](docs/OPEN_SOURCE_APPLICATION.md).
 
 ## Roadmap
 
-- **Now:** v0.1.1 is published; keep every external integration claim tied
+- **Now:** v0.1.2 is published; keep every external integration claim tied
   to dated evidence.
 - **Next:** collect bounded pilot reports, review external contributions
   quickly, and grow adapter conformance tests.
