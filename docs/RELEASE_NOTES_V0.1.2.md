@@ -46,6 +46,9 @@ codes above.
 - 200 automated tests, syntax checks, and the release-metadata contract: `PASS`
 - a real relay job stopped at a short time limit ended as failed with
   `npm-timeout`: `PASS`
+- the candidate relay cloned its own GitHub branch and ran the test suite
+  through the `npm-test` preset: `PASS`
+- job history and artifacts written before this version stay readable: `PASS`
 - 390 x 844 review of failure reasons in English, Korean, and Japanese: `PASS`
 
 ## Known limitations

@@ -103,6 +103,28 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## v0.1.2 candidate self-pilot on 2026-12-30
+
+Relays running the `0.1.2` candidate `2a963d7921e5207f7e408924f9cc8e1eabe29afd`
+on Windows cloned that same commit from the public GitHub branch
+`release/v0.1.2`. This is a self-pilot, not an independent external pilot.
+
+- `npm run check`, `npm run verify:release` (`v0.1.2` candidate), and the local
+  test suite: PASS (199 passed, 1 Linux-only test skipped)
+- `npm-test` preset, job `57c18809-38d0-43e4-9ce5-00ca9b7815a0`: PASS. The
+  resolved commit matched, and the same 199 tests passed inside the job
+  workspace.
+- `npm-test` preset with `STEP_TIMEOUT_MS=6000`, job
+  `fa32de78-c6b9-4e71-a121-e62be63ea41e`: failed as expected with
+  `Run tests timed out after 6000 ms.` and `npm-timeout`.
+- `npm-build` preset, job `381a6448-322f-4085-98ae-5c95949fc4c8`: failed as
+  expected, because this repository has no build script.
+- `build-summary.json` re-download digests for all three jobs: PASS
+- Job history written before the version bump: PASS. Six older jobs were
+  listed and restored, and all of their artifacts matched their digests.
+- `/api/health` reports `0.1.2`: PASS
+- Tag and GitHub release: not created
+
 ## Step timeouts and failure reasons on 2026-12-30
 
 - Local relay job with `STEP_TIMEOUT_MS=6000`: PASS. An `npm-test` job for tag
