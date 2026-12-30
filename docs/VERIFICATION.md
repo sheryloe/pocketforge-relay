@@ -103,6 +103,24 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## External PRs #56 and #57 on 2026-12-30
+
+The diffs were read before workflow approval, and GitHub Actions passed for
+each head commit. Both PRs added tests at the same place, so `main` was merged
+into the #57 branch and both sets of tests were kept. Actions passed again for
+that commit (`aebd6bbed7f95ed513cf0b5a9d9ee11a41c50f9e`), and
+[Actions run 52643906119](https://github.com/sheryloe/pocketforge-relay/actions/runs/52643906119) passed for the merged
+`main` commit `bb635678c49c126d7022632fbf8c78d21ed26743`.
+
+- `npm run check`, `npm run verify:release`, and 194 tests on Windows: PASS
+- PR #56: PASS. The log of a real failing `node --test` run was classified as
+  `npm-test`; it returned `npm-unknown` before the change.
+- PR #57: PASS. Node.js was run out of memory with a 24 MB heap limit, exited
+  with code 134, and its log was classified as `npm-out-of-memory`.
+
+Both logs were captured outside the relay and passed to the classifier. A full
+relay job that fails this way is `NOT RUN`.
+
 ## External PRs #48, #49, and #50 on 2026-12-29
 
 The diffs were read before workflow approval. GitHub Actions then passed for
