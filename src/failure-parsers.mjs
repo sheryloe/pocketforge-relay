@@ -16,6 +16,7 @@ const RULES = Object.freeze({
     [/FAILURE: Build failed/i, 'execution', 'gradle-execution', 'Gradle reported a build failure.'],
   ],
   cmake: [
+    [/^[^\r\n]+ failed with exit code (?:3221225477|3221226505)\.\r?$/m, 'environment', 'cmake-tool-crash', 'CMake terminated abnormally during the build step.'],
     [/(?:Could NOT find|Could not find a package configuration file)/i, 'dependency', 'cmake-dependency', 'CMake could not locate a required dependency.'],
     [/(?:fatal error:|undefined reference|unresolved external)/i, 'compile', 'cmake-compile', 'The CMake build reported a compile or link failure.'],
     [/CMake Error/i, 'configuration', 'cmake-configuration', 'CMake reported a configuration failure.'],
