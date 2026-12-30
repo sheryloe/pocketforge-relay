@@ -20,6 +20,10 @@ When `npm ci` reports that the lockfile is out of sync with `package.json`,
 the relay returns `npm-lockfile` in the `configuration` category. An `npm error code EUSAGE`
 line alone still returns `npm-execution`.
 
+When Node stops with `JavaScript heap out of memory`, the relay returns
+`npm-out-of-memory` in the `environment` category, also when an `npm error`
+line follows.
+
 Current categories cover common dependency, environment, test, configuration,
 compile/link, and generic execution signatures. A classification is navigation
 evidence, not a root-cause proof: maintainers must review the underlying

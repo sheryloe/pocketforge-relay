@@ -1,5 +1,6 @@
 const RULES = Object.freeze({
   npm: [
+    [/JavaScript heap out of memory/i, 'environment', 'npm-out-of-memory', 'Node ran out of heap memory during the npm build.'],
     [/\b(?:ERESOLVE|EAI_AGAIN|ENOTFOUND|ECONNRESET|ETIMEDOUT)\b/i, 'dependency', 'npm-dependency', 'npm could not resolve or download a dependency.'],
     [/\b(?:not ok|test failed|tests? failed)\b/i, 'test', 'npm-test', 'The npm test command reported a failure.'],
     [/^ℹ[ \t]+fail[ \t]+[1-9]\d*[ \t]*\r?$/m, 'test', 'npm-test', 'The npm test command reported a failure.'],

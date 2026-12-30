@@ -81,3 +81,18 @@ test('ignores zero failure counts and non-summary log text', () => {
   assert.equal(classifyBuildFailure('npm-test', [{ message: 'ℹ fail 10' }, { message: 'npm error code ERESOLVE' }]).code, 'npm-dependency');
   assert.equal(classifyBuildFailure('cmake-release', [{ message: 'ℹ fail 10' }]).code, 'cmake-unknown');
 });
+
+test('classifies Node heap exhaustion as an environment failure', () => {
+  const sample = 'FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory';
+  const expected = {
+    tool: 'npm',
+    category: 'environment',
+    code: 'npm-out-of-memory',
+    summary: 'Node ran out of heap memory during the npm build.',
+  };
+  assert.deepEqual(classifyBuildFailure('npm-build', [{ message: sample }]), expected);
+  assert.deepEqual(
+    classifyBuildFailure('npm-build', [{ message: sample }, { message: 'npm error code ELIFECYCLE' }]),
+    expected,
+  );
+});
