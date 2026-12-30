@@ -22,10 +22,11 @@ const RULES = Object.freeze({
   ],
 });
 
-export function classifyBuildFailure(presetId, logs = []) {
+export function classifyBuildFailure(presetId, logs = [], { timedOut = false } = {}) {
   const tool = String(presetId || '').startsWith('npm-') ? 'npm'
     : presetId === 'gradle-debug' ? 'gradle'
       : presetId === 'cmake-release' ? 'cmake' : 'runner';
+  if (timedOut) return Object.freeze({ tool, category: 'execution', code: `${tool}-timeout`, summary: 'A build step exceeded the relay time limit.' });
   const text = logs.slice(-200).map(entry => String(entry?.message || '').slice(-4096)).join('\n').slice(-128 * 1024);
   for (const [pattern, category, code, summary] of RULES[tool] || []) {
     if (pattern.test(text)) return Object.freeze({ tool, category, code, summary });

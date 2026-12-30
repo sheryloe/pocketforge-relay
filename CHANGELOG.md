@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30 - Honest step timeouts
+
+- Fail every step that exceeds `STEP_TIMEOUT_MS`. Before this change, a step
+  that was still open at the limit counted as successful if its process exited
+  with code 0.
+- Report `timed out after N ms` and a `*-timeout` diagnostic instead of
+  `exit code 1` and `*-unknown`.
+- Stop waiting for output held open by a leftover background process, which
+  could keep a timed-out or cancelled job running.
+
 ## 2026-12-30 - Node.js test and memory diagnostics
 
 - Report `npm-test` when the Node.js test runner summary counts at least one
@@ -226,6 +236,10 @@ once releases are published.
 - Log messages stay aligned when the hour changes width (#50).
 - Node.js test runner failures return `npm-test` instead of `npm-unknown`
   (#56).
+- A step that exceeds its time limit always fails, with a `*-timeout`
+  diagnostic, even if its process exits with code 0.
+- Output held open by a background process no longer keeps a timed-out or
+  cancelled job running.
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 

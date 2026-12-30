@@ -24,6 +24,11 @@ When Node stops with `JavaScript heap out of memory`, the relay returns
 `npm-out-of-memory` in the `environment` category, also when an `npm error`
 line follows.
 
+When a step runs longer than `STEP_TIMEOUT_MS`, the job fails with `npm-timeout`,
+`gradle-timeout`, `cmake-timeout`, or `runner-timeout` for the bundled demo.
+This result depends on the time limit alone. Log content and the exit code of
+the stopped process do not change it.
+
 Current categories cover common dependency, environment, test, configuration,
 compile/link, and generic execution signatures. A classification is navigation
 evidence, not a root-cause proof: maintainers must review the underlying

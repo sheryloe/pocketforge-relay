@@ -34,6 +34,15 @@ test('keeps unrelated npm usage errors generic', () => {
   assert.equal(classifyBuildFailure('npm-build', logs).code, 'npm-execution');
 });
 
+test('reports a timeout ahead of any log content', () => {
+  const logs = [{ message: 'npm error code ERESOLVE' }];
+  assert.deepEqual(classifyBuildFailure('npm-test', logs, { timedOut: true }), {
+    tool: 'npm', category: 'execution', code: 'npm-timeout', summary: 'A build step exceeded the relay time limit.',
+  });
+  assert.equal(classifyBuildFailure('gradle-debug', [], { timedOut: true }).code, 'gradle-timeout');
+  assert.equal(classifyBuildFailure('cmake-release', [], { timedOut: true }).code, 'cmake-timeout');
+});
+
 test('returns a fixed fallback without reflecting unknown log content', () => {
   const secret = 'private-path-C:\\customer\\source';
   const result = classifyBuildFailure('npm-test', [{ message: secret }]);
