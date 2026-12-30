@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 - Node.js test and memory diagnostics
+
+- Report `npm-test` when the Node.js test runner summary counts at least one
+  failure (external PR #56 by @9jaDevo, issue #52).
+- Report `npm-out-of-memory` when Node.js runs out of heap memory (external
+  PR #57 by @arry043, issue #54).
+
 ## 2026-12-29 - Lockfile and SDK license diagnostics
 
 - Report `npm-lockfile` when `npm ci` finds `package-lock.json` out of sync
@@ -212,10 +219,13 @@ once releases are published.
 
 - `npm-lockfile` diagnostic for out-of-sync lockfiles (#48).
 - `gradle-sdk-license` diagnostic for unaccepted Android SDK licenses (#49).
+- `npm-out-of-memory` diagnostic for Node.js heap exhaustion (#57).
 
 ### Fixed
 
 - Log messages stay aligned when the hour changes width (#50).
+- Node.js test runner failures return `npm-test` instead of `npm-unknown`
+  (#56).
 
 No Git tag or GitHub release is represented by this `Unreleased` section.
 
