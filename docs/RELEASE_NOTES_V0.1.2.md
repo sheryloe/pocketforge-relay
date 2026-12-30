@@ -1,6 +1,6 @@
 # PocketForge Relay v0.1.2: Clearer Failures
 
-No tag or GitHub release has been created.
+Published as Git tag `v0.1.2` on 2026-12-30 ([GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2)).
 
 PocketForge Relay v0.1.2 is a patch release about failed jobs. It fixes a case
 where a step that ran past its time limit could be recorded as succeeded, and

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 - v0.1.2 published
+
+- Tag `v0.1.2` on `068e691` and publish the [GitHub release](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2)
+  after GitHub Actions passed for that exact commit.
+- Re-download both source archives and confirm all 118 files match the tag.
+
 ## 2026-12-30 - v0.1.2 candidate
 
 - Prepare the `0.1.2` patch: bump every displayed version and the service
@@ -235,6 +241,12 @@ once releases are published.
 
 ## [Unreleased]
 
+Nothing yet.
+
+No Git tag or GitHub release is represented by this `Unreleased` section.
+
+## [0.1.2] - 2026-12-30
+
 ### Added
 
 - The PWA shows why a job failed, with the fixed diagnostic code.
@@ -251,8 +263,6 @@ once releases are published.
   diagnostic, even if its process exits with code 0.
 - Output held open by a background process no longer keeps a timed-out or
   cancelled job running.
-
-No Git tag or GitHub release is represented by this `Unreleased` section.
 
 ## [0.1.1] - 2026-12-28
 
@@ -338,6 +348,7 @@ No Git tag or GitHub release is represented by this `Unreleased` section.
 - The process runner is not a hardened sandbox and is limited to trusted
   repositories and trusted networks.
 
-[Unreleased]: https://github.com/sheryloe/pocketforge-relay/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/sheryloe/pocketforge-relay/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2
 [0.1.1]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1
 [0.1.0]: https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.0

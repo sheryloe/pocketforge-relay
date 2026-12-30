@@ -35,6 +35,7 @@ Before submitting an application, attach observed and dated evidence such as rel
 | 2026-12-28 | Second GitHub release | `v0.1.1` was tagged on `73ec039` after GitHub Actions passed for that commit. The candidate relay cloned its own GitHub branch and passed 187 tests, and both published archives matched the tag | [Release v0.1.1](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.1), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-12-29 | Three external pull requests in one day | Two new contributors fixed starter issues #44, #45, and #46 in PRs #48, #49, and #50 within a day of the issues opening. Each passed GitHub Actions after review and workflow approval, and 191 tests passed on the combined tree | [PR #48](https://github.com/sheryloe/pocketforge-relay/pull/48), [PR #49](https://github.com/sheryloe/pocketforge-relay/pull/49), [PR #50](https://github.com/sheryloe/pocketforge-relay/pull/50), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-12-30 | Two more external pull requests | Two new contributors fixed starter issues #52 and #54 in PRs #56 and #57 after scope was confirmed on each issue. The maintainer resolved a test-file conflict between them, and 194 tests passed on the merged tree | [PR #56](https://github.com/sheryloe/pocketforge-relay/pull/56), [PR #57](https://github.com/sheryloe/pocketforge-relay/pull/57), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-12-30 | Third GitHub release | `v0.1.2` was tagged on `068e691` after GitHub Actions passed for that commit. It fixes a timeout that could be recorded as success, shows failure reasons in the PWA, and includes five external pull requests. Both published archives matched the tag | [Release v0.1.2](https://github.com/sheryloe/pocketforge-relay/releases/tag/v0.1.2), [`VERIFICATION.md`](VERIFICATION.md) |
 
 These entries show repository maintenance and local/browser verification. They
 do not establish downloads, active installations, sustained external
@@ -42,7 +43,7 @@ contribution, or physical-device operation.
 
 ## Current gaps
 
-- `v0.1.0` and `v0.1.1` are the only GitHub releases; no download history or
+- `v0.1.0`, `v0.1.1`, and `v0.1.2` are the only GitHub releases; no download history or
   active opt-in relay count has been observed yet.
 - Seven external contributors have merged nine pull requests (PRs #25, #31,
   #32, #41, #48, #49, #50, #56, and #57), all on bounded starter issues. One of them
