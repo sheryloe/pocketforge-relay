@@ -91,6 +91,7 @@ const E = {
   status: $('#activeJobStatus'),
   cancel: $('#cancelButton'),
   meta: $('#jobMeta'),
+  failure: $('#jobFailure'),
   console: $('#logConsole'),
   count: $('#artifactCount'),
   artifacts: $('#artifactsList'),
@@ -405,8 +406,28 @@ function render() {
     job.ref ? `ref=${job.ref}` : null,
     job.currentStep ? `step=${job.currentStep}` : null,
   ]);
+  renderFailure(job);
   renderLogs(E.console, job.logs || [], t('message.jobWaiting'));
   renderArtifacts(E.artifacts, E.count, job.artifacts || [], artifact => download(job.id, artifact), 'message.artifactsAfterRun');
+}
+
+const FAILURE_CATEGORIES = new Set(['dependency', 'environment', 'test', 'configuration', 'compile', 'execution']);
+
+function failureKey(job) {
+  if (job.interrupted) return 'failure.interrupted';
+  if (/-timeout$/.test(job.failure?.code || '')) return 'failure.timeout';
+  return `failure.${FAILURE_CATEGORIES.has(job.failure?.category) ? job.failure.category : 'execution'}`;
+}
+
+function renderFailure(job) {
+  E.failure.hidden = job.status !== 'failed';
+  E.failure.replaceChildren();
+  if (E.failure.hidden) return;
+  const reason = document.createElement('strong');
+  reason.textContent = t(failureKey(job));
+  const detail = document.createElement('code');
+  detail.textContent = [job.failure?.code, job.error].filter(Boolean).join(' · ');
+  E.failure.append(reason, detail);
 }
 
 function logLine(entry) {

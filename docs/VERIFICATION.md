@@ -103,6 +103,19 @@ the release contract, and 184 tests locally, and GitHub Actions run
 [50742757616](https://github.com/sheryloe/pocketforge-relay/actions/runs/50742757616)
 passed for that exact commit.
 
+## Step timeouts and failure reasons on 2026-12-30
+
+- Local relay job with `STEP_TIMEOUT_MS=6000`: PASS. An `npm-test` job for tag
+  `v0.1.1` was stopped at the limit, ended as `failed` with
+  `Run tests timed out after 6000 ms.` and `npm-timeout`, and kept both in its
+  history. No relay or test process was left running on the Windows host.
+- A step that exits with code 0 while a background process holds its output:
+  PASS. It now fails as a timeout; before the change it counted as successful.
+- PWA at 390 x 844 in English, Korean, and Japanese: PASS. A live failing
+  `npm-build` job and earlier failed jobs showed a reason and code, succeeded
+  jobs showed none, and there was no horizontal overflow.
+- An installed PWA on a physical phone is `NOT RUN`.
+
 ## External PRs #56 and #57 on 2026-12-30
 
 The diffs were read before workflow approval, and GitHub Actions passed for

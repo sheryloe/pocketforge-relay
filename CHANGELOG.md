@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 - Failure reasons on the phone
+
+- Show why a job failed above its log, in English, Korean, and Japanese. The
+  relay already returned this diagnostic, but the PWA did not display it.
+
 ## 2026-12-30 - Honest step timeouts
 
 - Fail every step that exceeds `STEP_TIMEOUT_MS`. Before this change, a step
@@ -227,6 +232,7 @@ once releases are published.
 
 ### Added
 
+- The PWA shows why a job failed, with the fixed diagnostic code.
 - `npm-lockfile` diagnostic for out-of-sync lockfiles (#48).
 - `gradle-sdk-license` diagnostic for unaccepted Android SDK licenses (#49).
 - `npm-out-of-memory` diagnostic for Node.js heap exhaustion (#57).

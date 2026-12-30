@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { LOCALES, SUPPORTED_LOCALES } from '../public/locales.js';
 
 const publicDir = path.resolve('public');
 const [html, script] = await Promise.all([
@@ -14,6 +16,18 @@ test('local job UI discovers durable projections and opens recovered jobs withou
   assert.match(script, /mergeJobs\(jobsPayload\.jobs, historyPayload\.jobs\)/);
   assert.match(script, /listed\?\.recovered \? 'projection' : ''/);
   assert.match(script, /!state\.active\.recovered && !LOCAL_TERMINAL\.has/);
+});
+
+test('failed local jobs show a localized reason with the fixed diagnostic code', () => {
+  assert.match(html, /id="jobFailure"[^>]*role="status"[^>]*hidden/);
+  assert.match(script, /E\.failure\.hidden = job\.status !== 'failed'/);
+  assert.match(script, /reason\.textContent = t\(failureKey\(job\)\)/);
+  assert.match(script, /\[job\.failure\?\.code, job\.error\]/);
+  const parser = readFileSync('src/failure-parsers.mjs', 'utf8');
+  const categories = [...parser.matchAll(/'(dependency|environment|test|configuration|compile|execution)', '[a-z]+-/g)].map(match => match[1]);
+  for (const kind of [...new Set(categories), 'execution', 'timeout', 'interrupted']) {
+    for (const locale of SUPPORTED_LOCALES) assert.ok(LOCALES[locale][`failure.${kind}`], `missing ${locale} failure.${kind}`);
+  }
 });
 
 test('local job deletion requires a visible irreversible confirmation and fixed decision', () => {
