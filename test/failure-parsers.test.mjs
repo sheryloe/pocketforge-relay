@@ -105,3 +105,19 @@ test('classifies Node heap exhaustion as an environment failure', () => {
     expected,
   );
 });
+
+test('classifies crashed CMake processes as cmake-tool-crash', () => {
+  const expected = {
+    tool: 'cmake',
+    category: 'environment',
+    code: 'cmake-tool-crash',
+    summary: 'CMake terminated abnormally during the build step.',
+  };
+  for (const code of ['3221226505', '3221225477']) {
+    const result = classifyBuildFailure('cmake-release', [{ message: `Configure CMake failed with exit code ${code}.` }]);
+    assert.deepEqual(result, expected);
+    assert.doesNotMatch(result.summary, new RegExp(code));
+  }
+  assert.equal(classifyBuildFailure('cmake-release', [{ message: 'Configure CMake failed with exit code 1.' }]).code, 'cmake-unknown');
+  assert.equal(classifyBuildFailure('cmake-release', [{ message: 'Note: error value 3221226505 in build output' }]).code, 'cmake-unknown');
+});
